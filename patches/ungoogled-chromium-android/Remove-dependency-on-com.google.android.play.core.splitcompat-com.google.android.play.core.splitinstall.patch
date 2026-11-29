@@ -10,9 +10,8 @@ Subject: Remove dependency on com.google.android.play.core.splitcompat, com.goog
   .../module_installer/engine/SplitCompatEngine.java | 59 ++------------
   .../engine/SplitCompatEngineFacade.java            | 25 +-----
   .../util/SplitCompatInitializer.java               |  5 +-
-  third_party/android_deps/BUILD.gn                  |  2 -
   third_party/android_deps/autorolled/BUILD.gn       | 66 ---------------
-  9 files changed, 14 insertions(+), 243 deletions(-)
+  8 files changed, 14 insertions(+), 241 deletions(-)
 
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
@@ -388,28 +387,3 @@ Subject: Remove dependency on com.google.android.play.core.splitcompat, com.goog
      }
  
      public static boolean isInitialized() {
---- a/third_party/android_deps/BUILD.gn
-+++ b/third_party/android_deps/BUILD.gn
-@@ -172,22 +172,6 @@
-   }
- 
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (!defined(playcore_target)) {
--    android_aar_prebuilt("com_google_android_play_feature_delivery_java") {
--      aar_path = "cipd/libs/com_google_android_play_feature_delivery/feature-delivery.aar"
--      info_path = "committed/libs/com_google_android_play_feature_delivery/com_google_android_play_feature_delivery.info"
--      enable_bytecode_checks = false
--
--      # Target is swapped out when internal code is enabled.
--      # Please depend on //third_party/android_deps:playcore_java instead.
--      visibility = [ "//third_party/android_deps:*" ]
--      deps = [
--        ":com_google_android_play_core_common_java",
--      ]
--    }
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   android_aar_prebuilt("com_google_ar_impress_java") {
-     aar_path = "cipd/libs/com_google_ar_impress/impress.aar"
-     info_path =
