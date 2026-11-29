@@ -8,12 +8,12 @@ Subject: Remove dependency on com.google.android.gms.auth
   content/public/android/BUILD.gn                    |   1 -
   .../content/browser/sms/SmsProviderGms.java        |   7 +-
   .../browser/sms/SmsUserConsentReceiver.java        |  60 +-----------
-  .../browser/sms/SmsVerificationReceiver.java       | 105 ++-------------------
+  .../browser/sms/SmsVerificationReceiver.java       | 110 ++---------------------
   .../org/chromium/content/browser/sms/Wrappers.java |  30 +-----
   content/test/BUILD.gn                              |   1 -
-  third_party/android_deps/autorolled/BUILD.gn       |  84 -----------------
+  third_party/android_deps/BUILD.gn                |  67 -------------
   third_party/androidx/BUILD.gn                      |  31 ------
-  10 files changed, 12 insertions(+), 310 deletions(-)
+  10 files changed, 12 insertions(+), 298 deletions(-)
 
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
@@ -500,13 +500,10 @@ Subject: Remove dependency on com.google.android.gms.auth
        aar_path = "cipd/libs/com_google_android_material_material/material.aar"
 --- a/third_party/androidx/BUILD.gn
 +++ b/third_party/androidx/BUILD.gn
-@@ -615,27 +615,6 @@
-       "//third_party/android_deps:org_jspecify_jspecify_java",
-     ]
-   }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt(
+@@ -618,24 +618,6 @@
+ 
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   androidx_android_aar_prebuilt(
 -      "androidx_credentials_credentials_play_services_auth_java") {
 -    aar_path = "../androidx/cipd/libs/androidx_credentials_credentials_play_services_auth/credentials-play-services-auth.aar"
 -    info_path = "../androidx/committed/libs/androidx_credentials_credentials_play_services_auth/androidx_credentials_credentials_play_services_auth.info"
@@ -528,11 +525,10 @@ Subject: Remove dependency on com.google.android.gms.auth
        "androidx_credentials_registry_registry_provider_java") {
      aar_path = "../androidx/cipd/libs/androidx_credentials_registry_registry_provider/registry-provider.aar"
      info_path = "../androidx/committed/libs/androidx_credentials_registry_registry_provider/androidx_credentials_registry_registry_provider.info"
-@@ -648,88 +627,6 @@
-       "//third_party/android_deps:org_jspecify_jspecify_java",
+@@ -649,19 +631,6 @@
      ]
    }
--
+ 
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  androidx_android_aar_prebuilt(
 -      "androidx_credentials_registry_registry_provider_play_services_java") {
@@ -546,74 +542,6 @@ Subject: Remove dependency on com.google.android.gms.auth
 -      "//third_party/android_deps:kotlin_stdlib_java",
 -    ]
 -  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt("androidx_customview_customview_java") {
--    aar_path =
--        "../androidx/cipd/libs/androidx_customview_customview/customview.aar"
--    info_path = "../androidx/committed/libs/androidx_customview_customview/androidx_customview_customview.info"
--    enable_bytecode_checks = false
--    deps = [
--      ":androidx_annotation_annotation_java",
--      ":androidx_collection_collection_java",
--      ":androidx_core_core_java",
--      "//third_party/android_deps:org_jspecify_jspecify_java",
--    ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt("androidx_datastore_datastore_android_java") {
--    aar_path = "../androidx/cipd/libs/androidx_datastore_datastore_android/datastore-android.aar"
--    info_path = "../androidx/committed/libs/androidx_datastore_datastore_android/androidx_datastore_datastore_android.info"
--    enable_bytecode_checks = false
--    deps = [
--      ":androidx_annotation_annotation_java",
--      ":androidx_datastore_datastore_core_java",
--      ":androidx_datastore_datastore_core_okio_java",
--      "//third_party/android_deps:com_squareup_okio_okio_java",
--      "//third_party/android_deps:kotlin_stdlib_java",
--      "//third_party/android_deps:org_jetbrains_kotlinx_kotlinx_coroutines_core_java",
--    ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_java_group("androidx_datastore_datastore_core_java") {
--    deps = [ ":androidx_datastore_datastore_core_android_java" ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_java_group("androidx_datastore_datastore_preferences_java") {
--    deps = [ ":androidx_datastore_datastore_preferences_android_java" ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt("androidx_documentfile_documentfile_java") {
--    aar_path = "../androidx/cipd/libs/androidx_documentfile_documentfile/documentfile.aar"
--    info_path = "../androidx/committed/libs/androidx_documentfile_documentfile/androidx_documentfile_documentfile.info"
--    enable_bytecode_checks = false
--    deps = [
--      ":androidx_annotation_annotation_java",
--      ":androidx_core_core_java",
--      "//third_party/android_deps:org_jspecify_jspecify_java",
--    ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt("androidx_drawerlayout_drawerlayout_java") {
--    aar_path = "../androidx/cipd/libs/androidx_drawerlayout_drawerlayout/drawerlayout.aar"
--    info_path = "../androidx/committed/libs/androidx_drawerlayout_drawerlayout/androidx_drawerlayout_drawerlayout.info"
--    enable_bytecode_checks = false
--    deps = [
--      ":androidx_annotation_annotation_java",
--      ":androidx_core_core_java",
--      ":androidx_customview_customview_java",
--      "//third_party/android_deps:kotlin_stdlib_java",
--      "//third_party/android_deps:org_jspecify_jspecify_java",
--    ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt(
-       "androidx_dynamicanimation_dynamicanimation_java") {
-     aar_path = "../androidx/cipd/libs/androidx_dynamicanimation_dynamicanimation/dynamicanimation.aar"
-     info_path = "../androidx/committed/libs/androidx_dynamicanimation_dynamicanimation/androidx_dynamicanimation_dynamicanimation.info"
+ 
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   androidx_android_aar_prebuilt("androidx_customview_customview_java") {
