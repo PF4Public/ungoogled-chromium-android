@@ -92,18 +92,22 @@ date: Wed, 28 Oct 2026
                                                  : pm.hasSystemFeature(
 --- a/build/BUILD.gn
 +++ b/build/BUILD.gn
-@@ -116,7 +116,7 @@ buildflag_header("ios_buildflags") {
+@@ -116,7 +116,11 @@ buildflag_header("ios_buildflags") {
  #
  buildflag_header("android_buildflags") {
    header = "android_buildflags.h"
 -  flags = [ "IS_DESKTOP_ANDROID=$is_desktop_android" ]
-+  flags = [ "IS_DESKTOP_ANDROID_THORIUM=$is_desktop_android_thorium", "IS_DESKTOP_ANDROID_FALSE=false" ]
++  flags = [
++    "IS_DESKTOP_ANDROID_THORIUM=$is_desktop_android_thorium",
++    "IS_DESKTOP_ANDROID_FALSE=false",
++    "IS_DESKTOP_ANDROID=$is_desktop_android_thorium",
++  ]
  }
  
  if (build_with_chromium) {
 --- a/build/android/java/templates/BuildConfig.template
 +++ b/build/android/java/templates/BuildConfig.template
-@@ -116,10 +116,12 @@ public class BuildConfig {
+@@ -116,10 +116,14 @@ public class BuildConfig {
      // DeviceInfo.java since this is the source of truth for isDesktop check.
      // (TODO: crbug.com/430983585) Clean up this flag once the desktop
      // build is fully functional.
@@ -112,10 +116,12 @@ date: Wed, 28 Oct 2026
 +#if defined(_IS_DESKTOP_ANDROID_THORIUM)
 +    public static boolean IS_DESKTOP_ANDROID_THORIUM = true;
 +    public static boolean IS_DESKTOP_ANDROID_FALSE;
++    public static boolean IS_DESKTOP_ANDROID = true;
  #else
 -    public static boolean IS_DESKTOP_ANDROID;
 +    public static boolean IS_DESKTOP_ANDROID_THORIUM;
 +    public static boolean IS_DESKTOP_ANDROID_FALSE;
++    public static boolean IS_DESKTOP_ANDROID;
  #endif
  
      // Use to check if proguard is enabled for the current build.
@@ -144,7 +150,7 @@ date: Wed, 28 Oct 2026
  
    if (is_android) {
      # By default, Trichrome channels are compiled using separate package names.
-@@ -63,12 +64,12 @@ is_internal_chrome_branded = enable_src_
+@@ -63,12 +64,16 @@ is_internal_chrome_branded = enable_src_
  # Ensure !is_android implies !is_high_end_android.
  is_high_end_android = is_high_end_android && is_android
  
@@ -158,6 +164,10 @@ date: Wed, 28 Oct 2026
 +  is_desktop_android_thorium = is_android
  }
  
++# Keep the pre-rename name available: files added upstream after this patch
++# was written still reference is_desktop_android.
++is_desktop_android = is_desktop_android_thorium
++
  declare_args() {
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
