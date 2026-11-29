@@ -413,24 +413,3 @@ Subject: Remove dependency on com.google.android.play.core.splitcompat, com.goog
    android_aar_prebuilt("com_google_ar_impress_java") {
      aar_path = "cipd/libs/com_google_ar_impress/impress.aar"
      info_path =
-@@ -798,20 +782,6 @@
-   }
- 
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  android_aar_prebuilt("com_google_android_play_core_common_java") {
--    aar_path = "cipd/libs/com_google_android_play_core_common/core-common.aar"
--    info_path = "committed/libs/com_google_android_play_core_common/com_google_android_play_core_common.info"
--    enable_bytecode_checks = false
--
--    # To remove visibility constraint, add this dependency to
--    # //third_party/android_deps/build.gradle.template
--    visibility = [
--      ":*",
--      "//third_party/androidx:*",
--    ]
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   java_prebuilt("com_google_auto_auto_common_java") {
-     jar_path = "cipd/libs/com_google_auto_auto_common/auto-common.jar"
-     output_name = "com_google_auto_auto_common"

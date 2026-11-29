@@ -139,28 +139,3 @@ author: bearinmindcat <bearincrypto@gmail.com>
 +        callback.onResult(false);
      }
  }
---- a/third_party/android_deps/BUILD.gn
-+++ b/third_party/android_deps/BUILD.gn
-@@ -156,22 +156,6 @@
-   }
- 
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (!defined(playcore_app_update_target)) {
--    android_aar_prebuilt("com_google_android_play_app_update_java") {
--      aar_path = "cipd/libs/com_google_android_play_app_update/app-update.aar"
--      info_path = "committed/libs/com_google_android_play_app_update/com_google_android_play_app_update.info"
--      enable_bytecode_checks = false
--
--      # Target is swapped out when internal code is enabled. Please depend on
--      # //third_party/android_deps:playcore_app_update_java instead.
--      visibility = [ "//third_party/android_deps:*" ]
--      deps = [
--        ":com_google_android_play_core_common_java",
--      ]
--    }
--  }
--
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   android_aar_prebuilt("com_google_ar_impress_java") {
-     aar_path = "cipd/libs/com_google_ar_impress/impress.aar"
-     info_path =

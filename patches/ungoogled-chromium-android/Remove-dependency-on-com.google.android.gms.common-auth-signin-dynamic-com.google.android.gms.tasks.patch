@@ -661,47 +661,47 @@ Subject: Remove dependency on
  }
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -117,79 +117,6 @@
+@@ -117,79 +117,50 @@
    }
  
    # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
--    android_aar_prebuilt("google_play_services_base_java") {
--      aar_path = "cipd/libs/com_google_android_gms_play_services_base/play-services-base.aar"
--      info_path = "committed/libs/com_google_android_gms_play_services_base/com_google_android_gms_play_services_base.info"
--      enable_bytecode_checks = false
--      deps = [
--        "//third_party/androidx:androidx_collection_collection_java",
--        "//third_party/androidx:androidx_core_core_java",
--        "//third_party/androidx:androidx_fragment_fragment_java",
--      ]
--    }
--  }
+   if (google_play_services_package == "//third_party/android_deps") {
+     android_aar_prebuilt("google_play_services_base_java") {
+       aar_path = "cipd/libs/com_google_android_gms_play_services_base/play-services-base.aar"
+       info_path = "committed/libs/com_google_android_gms_play_services_base/com_google_android_gms_play_services_base.info"
+       enable_bytecode_checks = false
+       deps = [
+         "//third_party/androidx:androidx_collection_collection_java",
+         "//third_party/androidx:androidx_core_core_java",
+         "//third_party/androidx:androidx_fragment_fragment_java",
+       ]
+     }
+   }
 -
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
--    android_aar_prebuilt("google_play_services_basement_java") {
--      aar_path = "cipd/libs/com_google_android_gms_play_services_basement/play-services-basement.aar"
--      info_path = "committed/libs/com_google_android_gms_play_services_basement/com_google_android_gms_play_services_basement.info"
--      enable_bytecode_checks = false
--      deps = [
--        "//third_party/androidx:androidx_collection_collection_java",
--        "//third_party/androidx:androidx_core_core_java",
--        "//third_party/androidx:androidx_fragment_fragment_java",
--      ]
--
--      jar_excluded_patterns = []
--      if (!enable_java_asserts) {
--        # Omit the file since we use our own copy.
--        jar_excluded_patterns +=
--            [ "com/google/android/gms/common/internal/Preconditions.class" ]
--        deps += [ "//third_party/android_deps/local_modifications/preconditions:gms_stub_preconditions_java" ]
--      }
--
--      # https://crbug.com/989505
--      jar_excluded_patterns += [ "META-INF/proguard/*" ]
--    }
--  }
+   if (google_play_services_package == "//third_party/android_deps") {
+     android_aar_prebuilt("google_play_services_basement_java") {
+       aar_path = "cipd/libs/com_google_android_gms_play_services_basement/play-services-basement.aar"
+       info_path = "committed/libs/com_google_android_gms_play_services_basement/com_google_android_gms_play_services_basement.info"
+       enable_bytecode_checks = false
+       deps = [
+         "//third_party/androidx:androidx_collection_collection_java",
+         "//third_party/androidx:androidx_core_core_java",
+         "//third_party/androidx:androidx_fragment_fragment_java",
+       ]
+ 
+       jar_excluded_patterns = []
+       if (!enable_java_asserts) {
+         # Omit the file since we use our own copy.
+         jar_excluded_patterns +=
+             [ "com/google/android/gms/common/internal/Preconditions.class" ]
+         deps += [ "//third_party/android_deps/local_modifications/preconditions:gms_stub_preconditions_java" ]
+       }
+ 
+       # https://crbug.com/989505
+       jar_excluded_patterns += [ "META-INF/proguard/*" ]
+     }
+   }
 -
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
@@ -716,15 +716,15 @@ Subject: Remove dependency on
 -  }
 -
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
--    android_aar_prebuilt("google_play_services_tasks_java") {
--      aar_path = "cipd/libs/com_google_android_gms_play_services_tasks/play-services-tasks.aar"
--      info_path = "committed/libs/com_google_android_gms_play_services_tasks/com_google_android_gms_play_services_tasks.info"
--      enable_bytecode_checks = false
--      deps =
--          [ "$google_play_services_package:google_play_services_basement_java" ]
--    }
--  }
+   if (google_play_services_package == "//third_party/android_deps") {
+     android_aar_prebuilt("google_play_services_tasks_java") {
+       aar_path = "cipd/libs/com_google_android_gms_play_services_tasks/play-services-tasks.aar"
+       info_path = "committed/libs/com_google_android_gms_play_services_tasks/com_google_android_gms_play_services_tasks.info"
+       enable_bytecode_checks = false
+       deps =
+           [ "$google_play_services_package:google_play_services_basement_java" ]
+     }
+   }
 -
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
