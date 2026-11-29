@@ -157,6 +157,18 @@ function prepare_repos {
   git config --global http.lowSpeedTime 900
   [ $_sync_rc -eq 0 ] || return $_sync_rc
 
+  ## Chromium 158+ bakes Google-internal npm airlock mirror URLs into the
+  ## public third_party/node/package-lock.json (unreachable outside google).
+  ## Rewrite the mirror base to the public npm registry.
+  _npm_lock="src/third_party/node/package-lock.json"
+  if [ -f "${_npm_lock}" ] && grep -q 'airlock-proxy.uplink.goog' "${_npm_lock}"; then
+    sed -i 's#http://airlock-proxy\.uplink\.goog:999/npm/artifact-foundry-prod/ah-3p-staging-npm#https://registry.npmjs.org#g' "${_npm_lock}"
+    if grep -q 'airlock-proxy.uplink.goog' "${_npm_lock}"; then
+      echo "FATAL: npm lockfile still contains internal airlock URLs"
+      return 1
+    fi
+  fi
+
   ( src/third_party/node/update_npm_deps ) || return $?
   _rollup_pkg="src/third_party/devtools-frontend/src/node_modules/rollup/package.json"
   if [ -f "${_rollup_pkg}" ]; then
