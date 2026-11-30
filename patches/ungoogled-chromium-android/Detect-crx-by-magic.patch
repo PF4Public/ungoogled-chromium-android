@@ -41,7 +41,7 @@ extensions/browser/extension_util.cc | 20 ++++++++++++++++++++
 +                                  base::File::Flags::FLAG_READ);
 +    if (file.IsValid()) {
 +      uint8_t magic[4] = {0};
-+      if (file.ReadAndCheck(0, base::as_writable_span(magic)) &&
++      if (file.ReadAndCheck(0, base::span(magic)) &&
 +          magic[0] == 'C' && magic[1] == 'r' && magic[2] == '2' &&
 +          magic[3] == '4') {
 +        return true;
