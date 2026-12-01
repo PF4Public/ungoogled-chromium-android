@@ -5144,7 +5144,7 @@ date: Wed, 28 Oct 2026
      "ENABLE_EXTENSIONS=$enable_extensions",
 -    "ENABLE_DESKTOP_ANDROID_EXTENSIONS=$enable_desktop_android_extensions",
 +    "ENABLE_DESKTOP_ANDROID_EXTENSIONS_THORIUM=$enable_desktop_android_extensions_thorium",
-+    "ENABLE_DESKTOP_ANDROID_EXTENSIONS_FALSE=false",
++    "ENABLE_DESKTOP_ANDROID_EXTENSIONS=$enable_desktop_android_extensions_thorium",
      "ENABLE_EXTENSIONS_CORE=$enable_extensions_core",
      "ENABLE_PLATFORM_APPS=$enable_platform_apps",
      "ENABLE_HOSTED_APPS=$enable_hosted_apps",
