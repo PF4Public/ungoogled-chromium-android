@@ -1,0 +1,22 @@
+author: PF4Public <PF4Public@users.noreply.github.com>
+
+158 moved the call into ContentAnalysisDelegate::GetBinaryUploadService()
+and gated the GetBinaryUploadServiceForConnector declaration in
+chrome/browser/enterprise/connectors/common.h behind
+BUILDFLAG(SAFE_BROWSING_AVAILABLE), which is off in this build. The
+ungoogled-chromium fix-building-without-safebrowsing.patch predates this
+and does not cover the new call site. Return nullptr when safe browsing
+is unavailable; the cloud content scanning connector is inactive in
+that case.
+
+--- a/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc
++++ b/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc
+@@ -1027,3 +1027,7 @@
+ BinaryUploadService* ContentAnalysisDelegate::GetBinaryUploadService() {
+-  return GetBinaryUploadServiceForConnector(profile_, data_.settings);
++#if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
++  return GetBinaryUploadServiceForConnector(profile_, data_.settings);
++#else
++  return nullptr;
++#endif
+ }
