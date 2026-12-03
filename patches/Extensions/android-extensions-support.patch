@@ -2984,7 +2984,7 @@ date: Wed, 28 Oct 2026
      <dimen name="extensions_toolbar_icon_size">24dp</dimen>
 --- a/chrome/browser/ui/android/extensions/java/src/org/chromium/chrome/browser/ui/extensions/ExtensionActionsBridge.java
 +++ b/chrome/browser/ui/android/extensions/java/src/org/chromium/chrome/browser/ui/extensions/ExtensionActionsBridge.java
-@@ -41,11 +41,17 @@
+@@ -41,10 +41,16 @@
          LifetimeAssert.destroy(mLifetimeAssert);
      }
  
@@ -2998,10 +2998,9 @@ date: Wed, 28 Oct 2026
          JniUniquePtr<NativeExtensionActionsBridge> init(
                  ExtensionActionsBridge bridge, JniPtr<NativeBrowserWindowInterface> browserWindow);
 +
-+        void clearExtensionData(NativeExtensionActionsBridge bridge);
++        void clearExtensionData(JniPtr<NativeExtensionActionsBridge> self);
      }
  }
- 
 --- a/chrome/browser/ui/android/extensions/windowing/internal/extension_window_controller_bridge.cc
 +++ b/chrome/browser/ui/android/extensions/windowing/internal/extension_window_controller_bridge.cc
 @@ -61,28 +61,29 @@
