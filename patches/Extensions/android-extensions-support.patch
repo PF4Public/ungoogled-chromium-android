@@ -2897,6 +2897,12 @@ date: Wed, 28 Oct 2026
          if (mDesktopWindowStateManager != null) {
 --- a/chrome/browser/ui/android/extensions/extension_actions_bridge.cc
 +++ b/chrome/browser/ui/android/extensions/extension_actions_bridge.cc
+@@ -10,2 +10,5 @@
+ #include "base/android/jni_string.h"
++#include "base/files/file_util.h"
++#include "base/logging.h"
++#include "base/task/thread_pool.h"
+ #include "chrome/browser/profiles/profile.h"
 @@ -35,6 +35,26 @@
    return jni_zero::MakeUnique<ExtensionActionsBridge>(browser, java_object);
  }
