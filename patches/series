@@ -18,6 +18,7 @@ src-fix/fix-android-token-service-seed-before-load.patch
 src-fix/fix-android-safebrowsing-cpp-includes.patch
 src-fix/fix-android-extensions-core-guards.patch
 src-fix/fix-safebrowsing-android-link-stubs.patch
+src-fix/fix-safebrowsing-android-link-stubs-158.patch
 src-fix/fix-safebrowsing-android-password-reuse.patch
 src-fix/fix-held-gms-dangling-deps.patch
 Vanadium/0003-switch-to-fstack-protector-strong.patch
